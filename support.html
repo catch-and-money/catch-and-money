@@ -1,1 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Technical Support — CATCH &amp; MONEY</title>
+  <style>
+    :root {
+      --bg: #150B2E;
+      --surface: #251352;
+      --border: rgba(255, 255, 255, 0.14);
+      --gold: #FFD04A;
+      --orange: #FF7A1A;
+      --green: #6BE98C;
+      --cyan: #6FE3FF;
+      --text: #FFF8E8;
+      --muted: #D3C6F5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 22px 16px 52px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Nunito", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(120% 80% at 50% 0%, #3A1B78 0%, #150B2E 58%, #0B0520 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(85, 39, 176, 0.78), rgba(37, 19, 82, 0.92));
+      border: 2px solid var(--border);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFB25C, #FF7A1A);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.03em;
+    }
+    .sub {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .cta-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn-primary {
+      background: linear-gradient(180deg, #FFB25C, #FF7A1A 55%, #DD5506);
+      color: #fff;
+      box-shadow: 0 4px 0 #8F3300;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: rgba(37, 19, 82, 0.8);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #EDE6FF;
+    }
+    section {
+      background: rgba(37, 19, 82, 0.8);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    details {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 0;
+    }
+    details:first-of-type { border-top: 0; padding-top: 2px; }
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #fff;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    summary::after {
+      content: "+";
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 900;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .specs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .specs td {
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .specs tr:last-child td { border-bottom: 0; }
+    .specs td:first-child {
+      color: var(--gold);
+      font-weight: 800;
+      width: 38%;
+    }
+    a { color: var(--gold); font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .nav {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">App Support &amp; Help Center</div>
+      <h1>CATCH &amp; MONEY</h1>
+      <div class="sub">Casual Fishing &amp; Incremental Aquarium Game for iOS &middot; Ad-Free &middot; Offline Ready</div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:justdifferent@126.com?subject=Catch%20%26%20Money%20iOS%20Support">Email Support</a>
+        <a class="btn btn-secondary" href="https://github.com/catch-and-money/catch-and-money/issues">Report an Issue</a>
+        <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+      </div>
+    </header>
 
+    <div class="grid">
+      <div class="card">
+        <h3>Deep-Sea Casting</h3>
+        <p>Hold PLAY and release at MAX for a 7x PERFECT START. Steer your hook across 3m&ndash;20m waters, catch 18 fish species and rare 5x Golden Fish.</p>
+      </div>
+      <div class="card">
+        <h3>Incremental Aquarium</h3>
+        <p>Raise caught fish into Lv.100+ Mythic earners! Tap to feed &amp; trigger Feeding Frenzy, breed ★1&ndash;★5 stars, automate with tech, unlock 4 Biomes, and Rebirth for Golden Pearls.</p>
+      </div>
+      <div class="card">
+        <h3>100% Ad-Free &amp; Offline</h3>
+        <p>No ads, no tracking, and no real-money transactions. Play anywhere on iOS Portrait and earn offline aquarium income whenever you return.</p>
+      </div>
+    </div>
+
+    <section>
+      <h2>App Information</h2>
+      <table class="specs">
+        <tr><td>App Name</td><td>CATCH &amp; MONEY</td></tr>
+        <tr><td>Platform</td><td>iOS (iPhone &amp; iPad, Portrait orientation)</td></tr>
+        <tr><td>Minimum OS</td><td>iOS 15.0 or later</td></tr>
+        <tr><td>Network Required</td><td>No &mdash; fully playable offline</td></tr>
+        <tr><td>Advertising</td><td>None (100% Ad-Free)</td></tr>
+        <tr><td>Support Email</td><td><a href="mailto:justdifferent@126.com">justdifferent@126.com</a></td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Frequently Asked Questions</h2>
+      <details open>
+        <summary>How do I get a PERFECT START and earn more coins?</summary>
+        <p>Press and hold the orange <strong>PLAY</strong> dial on the Home screen until the yellow charge ring fills to the red <strong>MAX</strong> badge (93%+), then release. A PERFECT START dives to your full Max Depth and awards a <strong>7x</strong> coin bonus per fish caught instead of 3x.</p>
+      </details>
+      <details>
+        <summary>How does the expanded Incremental Aquarium work?</summary>
+        <p>Every fish species you catch during a dive joins your Aquarium. Tap directly inside the tank to drop food pellets, boost cash drops, and fill the <strong>Feeding Frenzy</strong> bar for massive multipliers. In the Aquarium deck you can level up each fish (evolving at Lv.10, 25, 50, and 100), breed duplicates from dives into ★1&ndash;★5 Star Tiers, upgrade Tech (Auto Feeder, Oxygen Bubbler, Golden Filter, Pearl Collector, Tank Net, Lucky Compass, Life Buoy, Life Vest), unlock 4 Biomes, and trigger a <strong>Golden Tide Rebirth</strong> for permanent Golden Pearls.</p>
+      </details>
+      <details>
+        <summary>What happens when I trigger a Golden Tide Rebirth (Prestige)?</summary>
+        <p>Rebirth resets only your Aquarium fish levels, tech levels, and pending tank balance in exchange for permanent <strong>Golden Pearls</strong> (+20% aquarium income each, plus permanent Pearl Lab upgrades). You keep all unlocked fish species, Star tiers, fishing rod upgrades, hooks, coins, and profile records.</p>
+      </details>
+      <details>
+        <summary>How do I reset my game progress?</summary>
+        <p>Open <strong>Settings</strong> (gear icon at top-right of the Home screen) and tap <strong>Reset progress</strong> twice within 3 seconds to erase all local progress and start fresh.</p>
+      </details>
+      <details>
+        <summary>Do the "$" dollars, coins, or pearls represent real money?</summary>
+        <p>No. All cash, coins, and pearls in CATCH &amp; MONEY are purely virtual in-game currencies with no real-world value.</p>
+      </details>
+      <details>
+        <summary>The app crashed or I encountered a bug &mdash; how can I get help?</summary>
+        <p>Please email <a href="mailto:justdifferent@126.com">justdifferent@126.com</a> or open an issue on our <a href="https://github.com/catch-and-money/catch-and-money/issues">GitHub Support Portal</a> with your iOS version, device model, and a brief description of the issue. We aim to reply within 2 business days.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Contact Support</h2>
+      <p>
+        Need assistance with installation, gameplay, or privacy inquiries? Reach our team anytime:
+      </p>
+      <p>
+        <strong>Email:</strong> <a href="mailto:justdifferent@126.com">justdifferent@126.com</a><br />
+        <strong>Issue Tracker:</strong> <a href="https://github.com/catch-and-money/catch-and-money/issues">github.com/catch-and-money/catch-and-money/issues</a><br />
+        <strong>Response Time:</strong> Within 24&ndash;48 hours (Monday&ndash;Friday)
+      </p>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 CATCH &amp; MONEY. All rights reserved.</div>
+      <div class="nav">
+        <a href="support.html">Technical Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
